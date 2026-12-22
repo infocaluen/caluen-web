@@ -48,7 +48,7 @@ header button{background:#fff4e3;color:#4f1d16}</style></head><body>
 <main>
 <section class="band hero" id="inicio"><div class="in"><div><h1>Suplementos y café en Parque Centenario</h1><p>Elegí tus suplementos y barritas, mandanos el pedido y pasá a buscarlo por Caluen.</p><a class="btn" href="#productos">Ver productos</a></div>
 <svg id="puesto" viewBox="0 0 640 440" role="img" aria-label="Puesto de Caluen con suplementos en los estantes y café en el mostrador"></svg></div></section>
-<section class="band" id="productos"><div class="in"><h2>Productos</h2><p class="nota" id="muestra" hidden>Catálogo de muestra: productos, precios y stock a confirmar. Los dibujos no muestran el envase real.</p>
+<section class="band" id="productos"><div class="in"><h2>Productos</h2><p class="nota" id="muestra" hidden>Catálogo de muestra: productos, precios y stock a confirmar.</p>
 <div class="tools"><input id="buscar" type="search" placeholder="Buscar producto o sabor" aria-label="Buscar producto o sabor"></div><div class="tools" id="cats"></div><div id="lista" aria-live="polite"></div></div></section>
 <section class="band how" id="como"><div class="in"><h2>Cómo comprar</h2><div class="steps"><div><h3>Armá tu pedido</h3><p>Sumá los productos que quieras y revisá el total.</p></div><div><h3>Mandalo por WhatsApp</h3><p>Te confirmamos el stock y cómo pagar.</p></div><div><h3>Retiralo en el local</h3><p>Estamos en el mástil de Parque Centenario. De paso, te tomás un café.</p></div></div></div></section>
 <section class="band" id="local"><div class="in info"><div><h2>El local</h2><p id="dir"></p><p>Ciudad de Buenos Aires</p><p><a id="wa"></a></p><p><a id="ig"></a></p></div>
@@ -57,11 +57,12 @@ header button{background:#fff4e3;color:#4f1d16}</style></head><body>
 <footer class="band"><div class="in"><span class="logo"><svg viewBox="0 0 1844 398" role="img" aria-label="Caluen"><use href="#lg"/></svg></span><p>Los suplementos dietarios suplementan dietas insuficientes. Consultá a tu médico o farmacéutico. No reemplazan una alimentación variada. Mantener fuera del alcance de los niños.</p></div></footer>
 <dialog id="carro" aria-labelledby="tc"><div class="top"><h2 id="tc">Tu pedido</h2><button class="x" id="cerrar" aria-label="Cerrar">×</button></div><div id="items"></div><div id="pie"><div class="top"><span>Total</span><span class="price" id="total"></span></div><label for="nombre">Tu nombre</label><input id="nombre" autocomplete="name"><a class="btn" id="enviar" target="_blank" rel="noopener">Enviar por WhatsApp</a><button id="copiar">Copiar pedido</button><p class="nota" id="aviso" role="status"></p></div></dialog>
 <dialog id="ficha" aria-labelledby="ft"><div class="top"><h2 id="ft" style="font-size:26px"></h2><button class="x" id="fx" aria-label="Cerrar">×</button></div><div id="fg"></div><p id="fi"></p></dialog>
-<script src="productos.js?v=9"></script>
+<script src="productos.js?v=10"></script>
 <script>{
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`),plata=n=>'$'+n.toLocaleString('es-AR');
 const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 const leer=()=>{try{return JSON.parse(localStorage.caluen)||{}}catch{return{}}};
+const VISIBLES=PRODUCTOS.filter(p=>p.fotos||!LOCAL.soloConFoto);
 const est=leer();const carro=est.carro||{};let cat='Todos';$('nombre').value=est.nombre||'';
 const guardar=()=>{try{localStorage.caluen=JSON.stringify({carro,nombre:$('nombre').value})}catch{}};
 // Dibujo de cada envase, en una caja de 120 x 160
@@ -83,10 +84,10 @@ $('puesto').innerHTML=`<path d="M-2000 400H3000V440H-2000Z" fill="#e9dccb"/><cir
 ${Array.from({length:10},(_,i)=>`<path d="M${84+i*48} 92H${132+i*48}V136A24 20 0 0 1 ${84+i*48} 136Z" fill="${i%2?'#fff4e3':'#8a3429'}"/>`).join('')}
 <rect x="150" y="16" width="350" height="76" rx="8" fill="#fff4e3"/><svg x="175" y="22" width="300" height="64" viewBox="0 0 1844 398" color="#4f1d16"><use href="#lg"/></svg>
 <path d="M484 270H526L520 312H490Z" fill="#fff"/><path d="M487 284H524L521 300H489Z" fill="#8a3429"/><rect x="481" y="262" width="48" height="9" rx="4" fill="#4a2c1a"/><path d="M498 252Q490 242 498 232M513 252Q505 242 513 232" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>`;
-const ver=()=>{const q=norm($('buscar').value.trim()),l=PRODUCTOS.filter(p=>(cat=='Todos'||p.categoria==cat)&&norm(p.nombre+' '+p.detalle+' '+p.categoria).includes(q));
+const ver=()=>{const q=norm($('buscar').value.trim()),l=VISIBLES.filter(p=>(cat=='Todos'||p.categoria==cat)&&norm(p.nombre+' '+p.detalle+' '+p.categoria).includes(q));
 $('lista').innerHTML=l.map(p=>`<article class="p"><div class="pic">${dib(p)}</div><h3>${esc(p.nombre)}</h3><span>${esc(p.detalle)}</span>${p.info?`<button class="mas" data-ver="${esc(p.id)}">Ver detalle</button>`:''}<div class="row"><b class="price">${plata(p.precio)}</b><button data-add="${esc(p.id)}" aria-label="Agregar ${esc(p.nombre+' '+p.detalle)}" ${p.agotado?'disabled':''}>${p.agotado?'Agotado':'Agregar'}</button></div></article>`).join('')||'<p>No encontramos productos con esa búsqueda.</p>'};
-const cats=()=>$('cats').innerHTML=['Todos',...new Set(PRODUCTOS.map(p=>p.categoria))].map(c=>`<button class="chip" data-cat="${esc(c)}" aria-pressed="${c==cat}">${esc(c)}</button>`).join('');
-const lineas=()=>PRODUCTOS.filter(p=>carro[p.id]>0&&!p.agotado);
+const cats=()=>$('cats').innerHTML=['Todos',...new Set(VISIBLES.map(p=>p.categoria))].map(c=>`<button class="chip" data-cat="${esc(c)}" aria-pressed="${c==cat}">${esc(c)}</button>`).join('');
+const lineas=()=>VISIBLES.filter(p=>carro[p.id]>0&&!p.agotado);
 const texto=()=>{const l=lineas();return `Hola Caluen, quiero hacer este pedido:\n${l.map(p=>`${carro[p.id]} x ${p.nombre} ${p.detalle}: ${plata(p.precio*carro[p.id])}`).join('\n')}\nTotal: ${plata(l.reduce((s,p)=>s+p.precio*carro[p.id],0))}\nRetiro en Caluen Parque Centenario.${$('nombre').value.trim()?'\nNombre: '+$('nombre').value.trim():''}`};
 const link=()=>{if(LOCAL.whatsapp)$('enviar').href='https://wa.me/'+LOCAL.whatsapp+'?text='+encodeURIComponent(texto())};
 const pintar=()=>{const l=lineas();$('n').textContent=l.reduce((s,p)=>s+carro[p.id],0);$('total').textContent=plata(l.reduce((s,p)=>s+p.precio*carro[p.id],0));$('pie').hidden=!l.length;$('pie').style.display=l.length?'':'none';

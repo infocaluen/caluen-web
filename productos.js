@@ -4,6 +4,7 @@ const LOCAL = {
   direccion: "Mástil de Parque Centenario",     // Ej: calle y altura
   horario: "",       // Ej: Lunes a sábado de 8 a 20
   instagram: "caluen.ba",
+  soloConFoto: true, // true = oculta los productos que no tienen fotos
   muestra: true      // true = avisa que el catálogo es de prueba. Pasar a false al abrir.
 };
 
