@@ -42,5 +42,6 @@ const PRODUCTOS = [
   { id: "tnt-blue",       nombre: "TNT Dynamite",  detalle: "Blue raz, 240 g",       categoria: "Pre entreno", precio: 35365,  envase: "pote",   color: "#2E6FD0" },
   { id: "tnt-citrus",     nombre: "TNT Dynamite",  detalle: "Citrus slush, 240 g",   categoria: "Pre entreno", precio: 35365,  envase: "pote",   color: "#F6AE2D" },
   { id: "omega3",         nombre: "Omega 3 Fish Oil", detalle: "60 cápsulas",        categoria: "Vitaminas",   precio: 48181,  envase: "frasco", color: "#F08A3C", fotos: ["fotos/omega3.webp", "fotos/omega3-info.webp"], info: "Suplemento dietario a base de aceite de pescado en cápsula. Libre de gluten. Porción: 2 cápsulas (30 porciones por envase). Por porción: omega 3 1000 mg, DHA 400 mg, EPA 300 mg." },
+  { id: "zma", nombre: "ZMA", detalle: "90 cápsulas", categoria: "Vitaminas", precio: 23074, envase: "frasco", color: "#20262b", fotos: ["fotos/zma.webp", "fotos/zma-nutricional.webp"], info: "Suplemento dietario con zinc, magnesio y vitamina B6. Porción según la etiqueta: mujeres, 2 cápsulas (45 porciones); hombres, 3 cápsulas (30 porciones). Sin T.A.C.C. ADVERTENCIA: supera los valores diarios de vitamina B6, magnesio y zinc." },
   { id: "vitamina-c",     nombre: "Vitamin C",     detalle: "60 cápsulas",           categoria: "Vitaminas",   precio: 11605,   envase: "frasco", color: "#F6AE2D" }
 ];
