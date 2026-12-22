@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="es-AR"><head><meta charset="utf-8">
 <title>Caluen Parque Centenario</title>
-<meta name="claude:search" content="Tienda online de Caluen en Parque Centenario con suplementos Star Nutrition y barritas Merlín. Se filtra y busca en el catálogo, se arma un pedido y se envía por WhatsApp para retirar en el local. Página bordó, crema y celeste con un puesto de diarios ilustrado. Catálogo, tienda, carrito, e-commerce.">
+<meta name="claude:search" content="Tienda online de Caluen en Parque Centenario con café en grano, suplementos Star Nutrition y barritas Merlín. Se filtra y busca en el catálogo, se arma un pedido y se envía por WhatsApp para retirar en el local. Página bordó, crema y celeste con un puesto de diarios ilustrado. Catálogo, tienda, carrito, e-commerce.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Café de especialidad y suplementos en Parque Centenario. Hacé tu pedido y retiralo por Caluen.">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
@@ -28,7 +28,7 @@ input{font:16px Figtree,sans-serif;min-height:44px;padding:8px 14px;border:1.5px
 #buscar{flex:1 1 220px;width:auto}
 .chip{background:none;color:var(--ink);border:1.5px solid var(--line);padding:8px 14px}.chip[aria-pressed=true]{background:var(--brand);color:#fff;border-color:var(--brand)}
 #lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,235px),1fr));gap:26px 20px}
-.p{display:flex;flex-direction:column;gap:4px}.pic{position:relative;background:var(--card);border-radius:14px;height:210px;display:grid;place-items:center;margin-bottom:8px;overflow:hidden}
+.cat{grid-column:1/-1;font-size:28px;margin-top:14px}.p{display:flex;flex-direction:column;gap:4px}.pic{position:relative;background:var(--card);border-radius:14px;height:210px;display:grid;place-items:center;margin-bottom:8px;overflow:hidden}
 .pic:has(img){background:#fff;border:1.5px solid var(--line)}.pic svg{height:180px}.gal{position:absolute;inset:0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.gal::-webkit-scrollbar{display:none}.gal img{flex:0 0 100%;width:100%;height:100%;object-fit:contain;padding:8px;scroll-snap-align:start}.pic .gal img{cursor:zoom-in}.fl{position:absolute;top:50%;left:4px;transform:translateY(-50%);width:44px;padding:0;font-size:26px;background:#fff4e3e6;color:#4f1d16}.fl.der{left:auto;right:4px}.mas{background:none;color:var(--ink);text-decoration:underline;padding:0;justify-content:start}#ficha{margin:auto;height:fit-content;max-height:94vh;width:min(560px,94%);border-radius:14px}#fg{position:relative;height:min(58vh,460px);background:#fff;border-radius:10px;overflow:hidden;margin:14px 0}
 .p span,.nota{color:var(--soft)}.nota{font-size:14px}.row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:auto;padding-top:8px}.price{font-size:23px;font-weight:800}
 .how{background:var(--brand);color:#fff}.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-top:26px}.steps h3{color:#fff4e3;font-size:25px;margin-bottom:8px}
@@ -57,7 +57,7 @@ header button{background:#fff4e3;color:#4f1d16}</style></head><body>
 <footer class="band"><div class="in"><span class="logo"><svg viewBox="0 0 1844 398" role="img" aria-label="Caluen"><use href="#lg"/></svg></span><p>Los suplementos dietarios suplementan dietas insuficientes. Consultá a tu médico o farmacéutico. No reemplazan una alimentación variada. Mantener fuera del alcance de los niños.</p></div></footer>
 <dialog id="carro" aria-labelledby="tc"><div class="top"><h2 id="tc">Tu pedido</h2><button class="x" id="cerrar" aria-label="Cerrar">×</button></div><div id="items"></div><div id="pie"><div class="top"><span>Total</span><span class="price" id="total"></span></div><label for="nombre">Tu nombre</label><input id="nombre" autocomplete="name"><a class="btn" id="enviar" target="_blank" rel="noopener">Enviar por WhatsApp</a><button id="copiar">Copiar pedido</button><p class="nota" id="aviso" role="status"></p></div></dialog>
 <dialog id="ficha" aria-labelledby="ft"><div class="top"><h2 id="ft" style="font-size:26px"></h2><button class="x" id="fx" aria-label="Cerrar">×</button></div><div id="fg"></div><p id="fi"></p></dialog>
-<script src="productos.js?v=10"></script>
+<script src="productos.js?v=11"></script>
 <script>{
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`),plata=n=>'$'+n.toLocaleString('es-AR');
 const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
@@ -76,7 +76,7 @@ return forma+`<path d="M84 34H92V140H84Z" fill="#fff" opacity=".14"/>`+(txt?`<te
 const gal=(p,grande)=>`<div class="gal" tabindex="0" role="group" aria-label="Fotos de ${esc(p.nombre)}">${p.fotos.map((f,i)=>`<img loading="${grande?'eager':'lazy'}" decoding="async" src="${esc(grande?f:f.replace('.webp','-mini.webp'))}" alt="${esc(p.nombre)}, foto ${i+1} de ${p.fotos.length}" ${grande?'':`data-ver="${esc(p.id)}"`}>`).join('')}</div>${p.fotos.length>1?'<button class="fl" data-m="-1" aria-label="Foto anterior">‹</button><button class="fl der" data-m="1" aria-label="Foto siguiente">›</button>':''}`;
 const dib=p=>p.fotos?gal(p):`<svg viewBox="0 0 120 160" aria-hidden="true"><ellipse cx="60" cy="152" rx="52" ry="6" opacity=".16"/>${envase(p)}</svg>`;
 // Puesto ilustrado
-const est1=PRODUCTOS.filter(p=>p.envase!='caja'&&!p.id.startsWith('merlin')).slice(0,12),fila=(a,y)=>a.map((p,i)=>`<g transform="translate(${128+i*57} ${y}) scale(.48)">${envase(p,false)}</g>`).join('');
+const est1=PRODUCTOS.filter(p=>p.envase!='caja'&&!/^(merlin|cafe)/.test(p.id)).slice(0,12),fila=(a,y)=>a.map((p,i)=>`<g transform="translate(${128+i*57} ${y}) scale(.48)">${envase(p,false)}</g>`).join('');
 $('puesto').innerHTML=`<path d="M-2000 400H3000V440H-2000Z" fill="#e9dccb"/><circle cx="70" cy="190" r="78" fill="#3e7a4e"/><circle cx="25" cy="240" r="62" fill="#356b44"/><path d="M62 230H78V400H62Z" fill="#6b4a32"/><circle cx="590" cy="170" r="84" fill="#3e7a4e"/><path d="M582 220H598V400H582Z" fill="#6b4a32"/>
 <path d="M560 130H584V400H560Z" fill="#33120e"/><rect x="90" y="96" width="470" height="304" fill="#4f1d16"/><rect x="116" y="130" width="418" height="186" fill="#fff0c2"/><path d="M116 130H534V166H116Z" fill="#d8b968"/>
 <rect x="116" y="232" width="418" height="8" fill="#8b5e3c"/>${fila(est1.slice(0,6),157)}${fila(est1.slice(6,12),241)}
@@ -84,10 +84,12 @@ $('puesto').innerHTML=`<path d="M-2000 400H3000V440H-2000Z" fill="#e9dccb"/><cir
 ${Array.from({length:10},(_,i)=>`<path d="M${84+i*48} 92H${132+i*48}V136A24 20 0 0 1 ${84+i*48} 136Z" fill="${i%2?'#fff4e3':'#8a3429'}"/>`).join('')}
 <rect x="150" y="16" width="350" height="76" rx="8" fill="#fff4e3"/><svg x="175" y="22" width="300" height="64" viewBox="0 0 1844 398" color="#4f1d16"><use href="#lg"/></svg>
 <path d="M484 270H526L520 312H490Z" fill="#fff"/><path d="M487 284H524L521 300H489Z" fill="#8a3429"/><rect x="481" y="262" width="48" height="9" rx="4" fill="#4a2c1a"/><path d="M498 252Q490 242 498 232M513 252Q505 242 513 232" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>`;
+const boton=p=>p.precio==null?`<a class="btn" target="_blank" rel="noopener" href="https://wa.me/${LOCAL.whatsapp}?text=${encodeURIComponent(`Hola Caluen, quiero consultar el precio de ${p.nombre} (${p.detalle}).`)}">Consultar</a>`:`<button data-add="${esc(p.id)}" aria-label="Agregar ${esc(p.nombre+' '+p.detalle)}" ${p.agotado?'disabled':''}>${p.agotado?'Agotado':'Agregar'}</button>`;
+const tarjeta=p=>`<article class="p"><div class="pic">${dib(p)}</div><h3>${esc(p.nombre)}</h3><span>${esc(p.detalle)}</span>${p.info?`<button class="mas" data-ver="${esc(p.id)}">Ver detalle</button>`:''}<div class="row">${p.precio==null?'<span>Consultar precio</span>':`<b class="price">${plata(p.precio)}</b>`}${boton(p)}</div></article>`;
 const ver=()=>{const q=norm($('buscar').value.trim()),l=VISIBLES.filter(p=>(cat=='Todos'||p.categoria==cat)&&norm(p.nombre+' '+p.detalle+' '+p.categoria).includes(q));
-$('lista').innerHTML=l.map(p=>`<article class="p"><div class="pic">${dib(p)}</div><h3>${esc(p.nombre)}</h3><span>${esc(p.detalle)}</span>${p.info?`<button class="mas" data-ver="${esc(p.id)}">Ver detalle</button>`:''}<div class="row"><b class="price">${plata(p.precio)}</b><button data-add="${esc(p.id)}" aria-label="Agregar ${esc(p.nombre+' '+p.detalle)}" ${p.agotado?'disabled':''}>${p.agotado?'Agotado':'Agregar'}</button></div></article>`).join('')||'<p>No encontramos productos con esa búsqueda.</p>'};
+$('lista').innerHTML=[...new Set(l.map(p=>p.categoria))].map(c=>`<h2 class="cat">${esc(c)}</h2>`+l.filter(p=>p.categoria==c).map(tarjeta).join('')).join('')||'<p>No encontramos productos con esa búsqueda.</p>'};
 const cats=()=>$('cats').innerHTML=['Todos',...new Set(VISIBLES.map(p=>p.categoria))].map(c=>`<button class="chip" data-cat="${esc(c)}" aria-pressed="${c==cat}">${esc(c)}</button>`).join('');
-const lineas=()=>VISIBLES.filter(p=>carro[p.id]>0&&!p.agotado);
+const lineas=()=>VISIBLES.filter(p=>carro[p.id]>0&&!p.agotado&&p.precio!=null);
 const texto=()=>{const l=lineas();return `Hola Caluen, quiero hacer este pedido:\n${l.map(p=>`${carro[p.id]} x ${p.nombre} ${p.detalle}: ${plata(p.precio*carro[p.id])}`).join('\n')}\nTotal: ${plata(l.reduce((s,p)=>s+p.precio*carro[p.id],0))}\nRetiro en Caluen Parque Centenario.${$('nombre').value.trim()?'\nNombre: '+$('nombre').value.trim():''}`};
 const link=()=>{if(LOCAL.whatsapp)$('enviar').href='https://wa.me/'+LOCAL.whatsapp+'?text='+encodeURIComponent(texto())};
 const pintar=()=>{const l=lineas();$('n').textContent=l.reduce((s,p)=>s+carro[p.id],0);$('total').textContent=plata(l.reduce((s,p)=>s+p.precio*carro[p.id],0));$('pie').hidden=!l.length;$('pie').style.display=l.length?'':'none';
