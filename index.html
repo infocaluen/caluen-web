@@ -47,7 +47,7 @@ header button{background:#fff4e3;color:#4f1d16}</style></head><body>
 <header><div class="in"><a class="logo" href="#inicio"><svg viewBox="0 0 1844 398" role="img" aria-label="Caluen"><use href="#lg"/></svg></a><nav><a href="#productos">Productos</a><a href="#como">Cómo comprar</a><a href="#local">El local</a></nav><button id="abrir">Pedido (<span id="n">0</span>)</button></div></header>
 <main>
 <section class="band hero" id="inicio"><div class="in"><div><h1>Café de Especialidad y Suplementos en Parque Centenario</h1><p>Hacé tu pedido y retiralo por Caluen.</p><a class="btn" href="#productos">Ver productos</a></div>
-<svg id="puesto" viewBox="0 0 640 440" role="img" aria-label="Puesto de Caluen con suplementos en los estantes y café en el mostrador"></svg></div></section>
+<svg id="puesto" viewBox="0 0 740 440" role="img" aria-label="Puesto de Caluen en un día de sol, con un personaje que toma café al lado"></svg></div></section>
 <section class="band" id="productos"><div class="in"><h2>Productos</h2><p class="nota" id="muestra" hidden>Catálogo de muestra: productos, precios y stock a confirmar.</p>
 <div class="tools"><input id="buscar" type="search" placeholder="Buscar producto o sabor" aria-label="Buscar producto o sabor"></div><div class="tools" id="cats"></div><div id="lista" aria-live="polite"></div></div></section>
 <section class="band how" id="como"><div class="in"><h2>Cómo comprar</h2><div class="steps"><div><h3>Armá tu pedido</h3><p>Sumá los productos que quieras y revisá el total.</p></div><div><h3>Mandalo por WhatsApp</h3><p>Te confirmamos el stock y cómo pagar.</p></div><div><h3>Retiralo en el local</h3><p>Estamos en el mástil de Parque Centenario. De paso, te tomás un café.</p></div></div></div></section>
@@ -57,6 +57,7 @@ header button{background:#fff4e3;color:#4f1d16}</style></head><body>
 <footer class="band"><div class="in"><span class="logo"><svg viewBox="0 0 1844 398" role="img" aria-label="Caluen"><use href="#lg"/></svg></span><p>Los suplementos dietarios suplementan dietas insuficientes. Consultá a tu médico o farmacéutico. No reemplazan una alimentación variada. Mantener fuera del alcance de los niños.</p></div></footer>
 <dialog id="carro" aria-labelledby="tc"><div class="top"><h2 id="tc">Tu pedido</h2><button class="x" id="cerrar" aria-label="Cerrar">×</button></div><div id="items"></div><div id="pie"><div class="top"><span>Total</span><span class="price" id="total"></span></div><label for="nombre">Tu nombre</label><input id="nombre" autocomplete="name"><a class="btn" id="enviar" target="_blank" rel="noopener">Enviar por WhatsApp</a><button id="copiar">Copiar pedido</button><p class="nota" id="aviso" role="status"></p></div></dialog>
 <dialog id="ficha" aria-labelledby="ft"><div class="top"><h2 id="ft" style="font-size:26px"></h2><button class="x" id="fx" aria-label="Cerrar">×</button></div><div id="fg"></div><p id="fi"></p></dialog>
+<script src="personaje.js"></script>
 <script src="productos.js?v=12"></script>
 <script>{
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`),plata=n=>'$'+n.toLocaleString('es-AR');
@@ -77,13 +78,28 @@ const gal=(p,grande)=>`<div class="gal" tabindex="0" role="group" aria-label="Fo
 const dib=p=>p.fotos?gal(p):`<svg viewBox="0 0 120 160" aria-hidden="true"><ellipse cx="60" cy="152" rx="52" ry="6" opacity=".16"/>${envase(p)}</svg>`;
 // Puesto ilustrado
 const est1=PRODUCTOS.filter(p=>p.envase!='caja'&&!/^(merlin|cafe)/.test(p.id)).slice(0,12),fila=(a,y)=>a.map((p,i)=>`<g transform="translate(${128+i*57} ${y}) scale(.48)">${envase(p,false)}</g>`).join('');
-$('puesto').innerHTML=`<path d="M-2000 400H3000V440H-2000Z" fill="#e9dccb"/><circle cx="70" cy="190" r="78" fill="#3e7a4e"/><circle cx="25" cy="240" r="62" fill="#356b44"/><path d="M62 230H78V400H62Z" fill="#6b4a32"/><circle cx="590" cy="170" r="84" fill="#3e7a4e"/><path d="M582 220H598V400H582Z" fill="#6b4a32"/>
+const sol=`<g transform="translate(74 66)"><g id="rayos">${Array.from({length:12},(_,i)=>`<path d="M0 -50V-64" transform="rotate(${i*30})" stroke="#ffc52e" stroke-width="8" stroke-linecap="round"/>`).join('')}</g><circle r="40" fill="#ffd23f"/><path d="M-17 -4Q-12 -13 -7 -4M7 -4Q12 -13 17 -4M-14 9Q0 24 14 9" fill="none" stroke="#4f1d16" stroke-width="3.5" stroke-linecap="round"/></g>`;
+const pj=`<g transform="translate(500 82) scale(.196)"><ellipse cx="1090" cy="1668" rx="260" ry="22" opacity=".15"/><path d="${PERSONAJE.cuerpoF}" fill="#fff4e3"/><path d="${PERSONAJE.cuerpo}" fill="#4f1d16" fill-rule="evenodd"/><path id="brazoF" fill="#fff4e3"/><path id="brazo" fill="none" stroke="#4f1d16" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><g id="mano"><path id="vapor" d="${PERSONAJE.vapor}" fill="#4f1d16"/><path d="${PERSONAJE.manoF}" fill="#fff4e3"/><path d="${PERSONAJE.mano}" fill="#4f1d16" fill-rule="evenodd"/></g></g>`;
+$('puesto').innerHTML=sol+`<path d="M-2000 400H3000V440H-2000Z" fill="#e9dccb"/><circle cx="70" cy="190" r="78" fill="#3e7a4e"/><circle cx="25" cy="240" r="62" fill="#356b44"/><path d="M62 230H78V400H62Z" fill="#6b4a32"/><circle cx="590" cy="170" r="84" fill="#3e7a4e"/><path d="M582 220H598V400H582Z" fill="#6b4a32"/>
 <path d="M560 130H584V400H560Z" fill="#33120e"/><rect x="90" y="96" width="470" height="304" fill="#4f1d16"/><rect x="116" y="130" width="418" height="186" fill="#fff0c2"/><path d="M116 130H534V166H116Z" fill="#d8b968"/>
 <rect x="116" y="232" width="418" height="8" fill="#8b5e3c"/>${fila(est1.slice(0,6),157)}${fila(est1.slice(6,12),241)}
 <rect x="104" y="312" width="442" height="18" fill="#8b5e3c"/><rect x="104" y="330" width="442" height="70" fill="#6a2a22"/><path d="M190 330V400M280 330V400M370 330V400M460 330V400" stroke="#4f1d16" stroke-width="4"/>
 ${Array.from({length:10},(_,i)=>`<path d="M${84+i*48} 92H${132+i*48}V136A24 20 0 0 1 ${84+i*48} 136Z" fill="${i%2?'#fff4e3':'#8a3429'}"/>`).join('')}
 <rect x="150" y="16" width="350" height="76" rx="8" fill="#fff4e3"/><svg x="175" y="22" width="300" height="64" viewBox="0 0 1844 398" color="#4f1d16"><use href="#lg"/></svg>
-<path d="M484 270H526L520 312H490Z" fill="#fff"/><path d="M487 284H524L521 300H489Z" fill="#8a3429"/><rect x="481" y="262" width="48" height="9" rx="4" fill="#4a2c1a"/><path d="M498 252Q490 242 498 232M513 252Q505 242 513 232" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>`;
+<path d="M484 270H526L520 312H490Z" fill="#fff"/><path d="M487 284H524L521 300H489Z" fill="#8a3429"/><rect x="481" y="262" width="48" height="9" rx="4" fill="#4a2c1a"/><path d="M498 252Q490 242 498 232M513 252Q505 242 513 232" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>`+pj;
+// t=0: brazo extendido. t=1: vaso en la boca. inc: inclinación extra al tomar.
+const pose=(t,inc,v)=>{const a=(32*t+inc)*Math.PI/180,c=Math.cos(a),s=Math.sin(a),px=630+250*t,py=720+150*t-70*Math.sin(Math.PI*t)*.5;
+const pt=(x,y)=>[px+(x-630)*c-(y-720)*s,py+(x-630)*s+(y-720)*c],mix=(a,b)=>a+(b-a)*t;
+const w1=pt(681,791),w2=pt(586,791),k1=pt(681,791+mix(177,70)),k2=pt(586,791+mix(219,190));
+const sup=`C${k1} ${mix(960,1000)} ${mix(968,1010)} 1028 770`,inf=`C${k2} ${mix(920,960)} ${mix(1110,1190)} 1010 939`;
+$('brazo').setAttribute('d',`M${w1}${sup}M${w2}${inf}`);$('brazoF').setAttribute('d',`M${w1}${sup}L1010 939C${mix(920,960)} ${mix(1110,1190)} ${k2} ${w2}Z`);
+$('mano').setAttribute('transform',`translate(${px} ${py}) rotate(${32*t+inc}) translate(-630 -720)`);
+$('vapor').setAttribute('opacity',Math.max(0,1-t*2.5)*(.65+.35*Math.sin(v*3)));$('vapor').setAttribute('transform',`translate(${4*Math.sin(v*2)} ${-8-8*Math.sin(v*1.5)})`)};
+const suave=x=>{x=Math.min(1,Math.max(0,x));return x*x*(3-2*x)};
+pose(0,0,0);let visible=true,cuadro=0;
+const quieto=matchMedia('(prefers-reduced-motion:reduce)');
+const animar=ms=>{cuadro=0;if(!visible||quieto.matches)return;const v=ms/1000,f=v%6.5,t=suave((f-1.6)/1)-suave((f-4.6)/1),inc=14*(suave((f-2.7)/.5)-suave((f-4)/.5));pose(t,inc,v);$('rayos').setAttribute('transform',`rotate(${v*8%360})`);cuadro=requestAnimationFrame(animar)};
+const mirar=new IntersectionObserver(e=>{visible=e[0].isIntersecting;if(visible&&!cuadro)cuadro=requestAnimationFrame(animar)});mirar.observe($('puesto'));window.poseCaluen=pose;
 const boton=p=>p.precio==null?`<a class="btn" target="_blank" rel="noopener" href="https://wa.me/${LOCAL.whatsapp}?text=${encodeURIComponent(`Hola Caluen, quiero consultar el precio de ${p.nombre} (${p.detalle}).`)}">Consultar</a>`:`<button data-add="${esc(p.id)}" aria-label="Agregar ${esc(p.nombre+' '+p.detalle)}" ${p.agotado?'disabled':''}>${p.agotado?'Agotado':'Agregar'}</button>`;
 const tarjeta=p=>`<article class="p"><div class="pic">${dib(p)}</div><h3>${esc(p.nombre)}</h3><span>${esc(p.detalle)}</span>${p.info?`<button class="mas" data-ver="${esc(p.id)}">Ver detalle</button>`:''}<div class="row">${p.precio==null?'<span>Consultar precio</span>':`<b class="price">${plata(p.precio)}</b>`}${boton(p)}</div></article>`;
 const ver=()=>{const q=norm($('buscar').value.trim()),l=VISIBLES.filter(p=>(cat=='Todos'||p.categoria==cat)&&norm(p.nombre+' '+p.detalle+' '+p.categoria).includes(q));
