@@ -35,6 +35,6 @@ const PRODUCTOS = [
   { id: "magnesio-caps",  nombre: "Magnesio 500 mg", detalle: "60 cápsulas",         categoria: "Magnesio",    precio: 18600,  envase: "frasco", color: "#2E86AB" },
   { id: "tnt-blue",       nombre: "TNT Dynamite",  detalle: "Blue raz, 240 g",       categoria: "Pre entreno", precio: 30100,  envase: "pote",   color: "#2E6FD0" },
   { id: "tnt-citrus",     nombre: "TNT Dynamite",  detalle: "Citrus slush, 240 g",   categoria: "Pre entreno", precio: 30100,  envase: "pote",   color: "#F6AE2D" },
-  { id: "omega3",         nombre: "Omega 3 Fish Oil", detalle: "60 cápsulas",        categoria: "Vitaminas",   precio: 41000,  envase: "frasco", color: "#F08A3C" },
+  { id: "omega3",         nombre: "Omega 3 Fish Oil", detalle: "60 cápsulas",        categoria: "Vitaminas",   precio: 41000,  envase: "frasco", color: "#F08A3C", fotos: ["fotos/omega3.jpg", "fotos/omega3-info.jpg"], info: "Suplemento dietario a base de aceite de pescado en cápsula. Libre de gluten. Porción: 2 cápsulas (30 porciones por envase). Por porción: omega 3 1000 mg, DHA 400 mg, EPA 300 mg." },
   { id: "vitamina-c",     nombre: "Vitamin C",     detalle: "60 cápsulas",           categoria: "Vitaminas",   precio: 9900,   envase: "frasco", color: "#F6AE2D" }
 ];
