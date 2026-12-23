@@ -1,7 +1,7 @@
 // DATOS DEL LOCAL: lo que queda vacío ("") no se muestra en la página.
 const LOCAL = {
   whatsapp: "5491123082303",      // con código de país, solo números. Ej: 54911XXXXXXXX
-  direccion: "Mástil de Parque Centenario",     // Ej: calle y altura
+  direccion: "Av. Díaz Vélez 4999 (Mástil de Parque Centenario)",     // Ej: calle y altura
   horario: "",       // Ej: Lunes a sábado de 8 a 20
   instagram: "caluen.ba",
   soloConFoto: true, // true = oculta los productos que no tienen fotos
