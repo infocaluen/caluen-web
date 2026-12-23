@@ -59,7 +59,7 @@ header button{background:#fff5e4;color:#4f1d15}</style></head><body>
 <dialog id="carro" aria-labelledby="tc"><div class="top"><h2 id="tc">Tu pedido</h2><button class="x" id="cerrar" aria-label="Cerrar">×</button></div><div id="items"></div><div id="pie"><div class="top"><span>Total</span><span class="price" id="total"></span></div><label for="nombre">Tu nombre</label><input id="nombre" autocomplete="name"><p class="nota">Pagás en el local cuando retirás.</p><a class="btn" id="enviar" target="_blank" rel="noopener">Enviar por WhatsApp</a><button id="copiar">Copiar pedido</button><p class="nota" id="aviso" role="status"></p></div></dialog>
 <dialog id="ficha" aria-labelledby="ft"><div class="top"><h2 id="ft" style="font-size:26px"></h2><button class="x" id="fx" aria-label="Cerrar">×</button></div><div id="fg"></div><p id="fi"></p></dialog>
 <script src="personaje.js?v=3"></script>
-<script src="productos.js?v=19"></script>
+<script src="productos.js?v=20"></script>
 <script>{
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`),plata=n=>'$'+n.toLocaleString('es-AR');
 const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
