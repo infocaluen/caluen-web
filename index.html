@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="es-AR"><head><meta charset="utf-8">
 <title>Caluen Parque Centenario</title>
-<meta name="claude:search" content="Tienda online de Caluen en Parque Centenario con café en grano, suplementos Star Nutrition y barritas Merlín. Se filtra y busca en el catálogo, se arma un pedido y se envía por WhatsApp para retirar en el local. Página bordó, crema y celeste con un puesto de diarios ilustrado. Catálogo, tienda, carrito, e-commerce.">
+<meta name="claude:search" content="Tienda online de Caluen en Parque Centenario con café en grano y suplementos Star Nutrition. Se filtra y busca en el catálogo, se arma un pedido y se envía por WhatsApp para retirar en el local. Página bordó, crema y celeste con un puesto de diarios ilustrado. Catálogo, tienda, carrito, e-commerce.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Café de especialidad y suplementos en Parque Centenario. Hacé tu pedido y retiralo por Caluen.">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
@@ -59,12 +59,12 @@ header button{background:#fff5e4;color:#4f1d15}</style></head><body>
 <dialog id="carro" aria-labelledby="tc"><div class="top"><h2 id="tc">Tu pedido</h2><button class="x" id="cerrar" aria-label="Cerrar">×</button></div><div id="items"></div><div id="pie"><div class="top"><span>Total</span><span class="price" id="total"></span></div><label for="nombre">Tu nombre</label><input id="nombre" autocomplete="name"><p class="nota">Pagás en el local cuando retirás.</p><a class="btn" id="enviar" target="_blank" rel="noopener">Enviar por WhatsApp</a><button id="copiar">Copiar pedido</button><p class="nota" id="aviso" role="status"></p></div></dialog>
 <dialog id="ficha" aria-labelledby="ft"><div class="top"><h2 id="ft" style="font-size:26px"></h2><button class="x" id="fx" aria-label="Cerrar">×</button></div><div id="fg"></div><p id="fi"></p></dialog>
 <script src="personaje.js?v=3"></script>
-<script src="productos.js?v=24"></script>
+<script src="productos.js?v=25"></script>
 <script>{
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`),plata=n=>'$'+n.toLocaleString('es-AR');
 const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 const leer=()=>{try{return JSON.parse(localStorage.caluen)||{}}catch{return{}}};
-const VISIBLES=PRODUCTOS.filter(p=>p.fotos||!LOCAL.soloConFoto);
+const VISIBLES=PRODUCTOS.filter(p=>!p.oculto&&(p.fotos||!LOCAL.soloConFoto));
 const est=leer();const carro=est.carro||{};let cat='Todos';$('nombre').value=est.nombre||'';
 const guardar=()=>{try{localStorage.caluen=JSON.stringify({carro,nombre:$('nombre').value})}catch{}};
 // Dibujo de cada envase, en una caja de 120 x 160
