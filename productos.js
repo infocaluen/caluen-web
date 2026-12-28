@@ -1,8 +1,11 @@
 // DATOS DEL LOCAL: lo que queda vacío ("") no se muestra en la página.
 const LOCAL = {
   whatsapp: "5491123082303",      // con código de país, solo números. Ej: 54911XXXXXXXX
-  direccion: "Av. Díaz Vélez 4999 (Mástil de Parque Centenario)",     // Ej: calle y altura
-  horario: "",       // Ej: Lunes a sábado de 8 a 20
+  // Locales donde se retira. horario: ej. "Lunes a sábado de 8 a 20"
+  locales: [
+    { id: "centenario", nombre: "Caluen Parque Centenario", direccion: "Av. Díaz Vélez 4999", referencia: "Mástil de Parque Centenario", horario: "" },
+    { id: "carranza", nombre: "Caluen Carranza", direccion: "Av. Santa Fe 5302", referencia: "Estación Ministro Carranza, Subte D", horario: "" },
+  ],
   instagram: "caluen.ba",
   soloConFoto: true, // true = oculta los productos que no tienen fotos
   muestra: true      // true = avisa que el catálogo es de prueba. Pasar a false al abrir.
