@@ -59,7 +59,7 @@ header button{background:#fff5e4;color:#4f1d15}</style></head><body>
 <dialog id="carro" aria-labelledby="tc"><div class="top"><h2 id="tc">Tu pedido</h2><button class="x" id="cerrar" aria-label="Cerrar">×</button></div><div id="items"></div><div id="pie"><div class="top"><span>Total</span><span class="price" id="total"></span></div><fieldset id="retiro"><legend>¿Dónde lo retirás?</legend><div id="ops"></div><p id="falta" role="alert"></p></fieldset><label for="nombre">Tu nombre</label><input id="nombre" autocomplete="name"><p class="nota">Pagás en el puesto cuando retirás.</p><a class="btn" id="enviar" target="_blank" rel="noopener">Enviar por WhatsApp</a><button id="copiar">Copiar pedido</button><p class="nota" id="aviso" role="status"></p></div></dialog>
 <dialog id="ficha" aria-labelledby="ft"><div class="top"><h2 id="ft" style="font-size:26px"></h2><button class="x" id="fx" aria-label="Cerrar">×</button></div><div id="fg"></div><p id="fi"></p></dialog>
 <script src="personaje.js?v=3"></script>
-<script src="productos.js?v=39"></script>
+<script src="productos.js?v=40"></script>
 <script>{
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`),plata=n=>'$'+n.toLocaleString('es-AR');
 const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
@@ -154,7 +154,7 @@ const falta=()=>{if(retiro)return false;$('falta').textContent='Elegí en qué p
 $('enviar').onclick=e=>{if(falta())e.preventDefault()};
 $('copiar').onclick=async()=>{if(falta())return;try{await navigator.clipboard.writeText(texto());$('aviso').textContent='Pedido copiado.'}catch{$('aviso').textContent='No se pudo copiar.'}};
 if(!LOCAL.whatsapp){$('enviar').style.display='none';$('aviso').textContent='El envío por WhatsApp se activa al cargar el número del local.'}
-$('muestra').hidden=!LOCAL.muestra;$('dir').innerHTML=LOCAL.locales.map(l=>`<div class="loc"><h3>${esc(l.nombre)}</h3><p>${esc(l.direccion)}</p><p>${esc(l.referencia)}</p>${l.horario?`<p>${esc(l.horario)}</p>`:''}<p><a href="https://www.google.com/maps/search/?api=1&amp;query=${encodeURIComponent(l.direccion+', Buenos Aires')}" target="_blank" rel="noopener" aria-label="Cómo llegar a ${esc(l.nombre)}">Cómo llegar</a></p></div>`).join('');$('ig').textContent='Instagram: @'+LOCAL.instagram;$('ig').href='https://www.instagram.com/'+LOCAL.instagram;
+$('muestra').hidden=!LOCAL.muestra;$('dir').innerHTML=LOCAL.locales.map(l=>`<div class="loc"><h3>${esc(l.nombre)}</h3><p>${esc(l.direccion)}</p><p>${esc(l.referencia)}</p>${l.horario?`<p>${esc(l.horario)}</p>`:''}<p><a href="${esc(l.mapa||'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(l.direccion+', Buenos Aires'))}" target="_blank" rel="noopener" aria-label="Cómo llegar a ${esc(l.nombre)}">Cómo llegar</a></p></div>`).join('');$('ig').textContent='Instagram: @'+LOCAL.instagram;$('ig').href='https://www.instagram.com/'+LOCAL.instagram;
 if(LOCAL.whatsapp){$('wa').textContent='WhatsApp: +54 9 11 2308-2303';$('wa').href='https://wa.me/'+LOCAL.whatsapp}
 cats();ver();pintar();
 }</script></body></html>
