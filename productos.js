@@ -8,7 +8,7 @@ const LOCAL = {
   ],
   instagram: "caluen.ba",
   soloConFoto: true, // true = oculta los productos que no tienen fotos
-  muestra: true      // true = avisa que el catálogo es de prueba. Pasar a false al abrir.
+  muestra: false     // true = avisa que el catálogo es de prueba. Pasar a false al abrir.
 };
 
 // PRODUCTOS: una línea por producto.
